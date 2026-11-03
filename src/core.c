@@ -517,3 +517,18 @@ int* ten_run(int* nums, const int size)
             nums[i+1] = nums[i];
     return nums;
 }
+
+int* pre4(const int* nums, const int size)
+{
+    int* arr = malloc(sizeof(int) * size);
+
+    for (int i = 0; i < size; i++)
+    {
+        if (nums[i] == 4)
+            break;
+
+        arr[i] = nums[i];
+    }
+
+    return arr;
+}

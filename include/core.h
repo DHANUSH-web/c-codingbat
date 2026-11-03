@@ -56,5 +56,6 @@ BOOL triple_up(const int* nums, const int size);
 int* fizz_array3(const int start, const int end);
 int* shift_left(int* nums, const int size);
 int* ten_run(int* nums, const int size);
+int* pre4(const int* nums, const int size);
 
 #endif // C_CODINGBAT_INCLUDE_CORE_H
