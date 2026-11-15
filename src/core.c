@@ -532,3 +532,26 @@ int* pre4(const int* nums, const int size)
 
     return arr;
 }
+
+int* post4(int *nums, const int size)
+{
+    int index = -1;
+
+    for (int i = size-1; i >= 0; i--)
+    {
+        if (nums[i] == 4)
+        {
+            index = i;
+            break;
+        }
+    }
+
+    if (index == -1) return nums;
+
+    int* arr = malloc(sizeof(int) * index + 1);
+
+    for (int i = index + 1; i < size; i++)
+        arr[i - index - 1] = nums[i];
+
+    return arr;
+}
