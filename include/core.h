@@ -58,5 +58,6 @@ int* shift_left(int* nums, const int size);
 int* ten_run(int* nums, const int size);
 int* pre4(const int* nums, const int size);
 int* post4(int* nums, const int size);
+int* not_alone(int* nums, int val, const int size);
 
 #endif // C_CODINGBAT_INCLUDE_CORE_H
