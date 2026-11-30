@@ -570,3 +570,20 @@ int* not_alone(int* nums, int val, const int size)
 
     return nums;
 }
+
+int* zero_front(int* nums, const int size)
+{
+    int idx = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        if (nums[i] == 0)
+        {
+            nums[i] = nums[idx];
+            nums[idx] = 0;
+            idx++;
+        }
+    }
+
+    return nums;
+}
