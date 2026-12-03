@@ -587,3 +587,23 @@ int* zero_front(int* nums, const int size)
 
     return nums;
 }
+
+int* without_ten(int* nums, const int size)
+{
+    int n = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        if (nums[i] != 10)
+        {
+            nums[n++] = nums[i];
+        }
+
+        if (i >= n)
+        {
+            nums[i] = 0;
+        }
+    }
+
+    return nums;
+}

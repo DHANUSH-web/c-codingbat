@@ -606,6 +606,30 @@ void test_zero_front(void)
         TEST_ASSERT_EQUAL(EXP_ARR3[i], TEST3[i]);
 }
 
+void test_without_ten(void)
+{
+    int TEST_ARR1[] = {1, 10, 10, 2};
+    int TEST_ARR2[] = {10, 2, 10};
+    int TEST_ARR3[] = {1, 99, 10};
+
+    const int EXP_ARR1[] = {1, 2, 0, 0};
+    const int EXP_ARR2[] = {2, 0, 0};
+    const int EXP_ARR3[] = {1, 99, 0};
+
+    int* TEST1 = without_ten(TEST_ARR1, sizeof(TEST_ARR1) / sizeof(TEST_ARR1[0]));
+    int* TEST2 = without_ten(TEST_ARR2, sizeof(TEST_ARR2) / sizeof(TEST_ARR2[0]));
+    int* TEST3 = without_ten(TEST_ARR3, sizeof(TEST_ARR3) / sizeof(TEST_ARR3[0]));
+
+    for (int i = 0; i < sizeof(EXP_ARR1) / sizeof(EXP_ARR1[0]); i++)
+        TEST_ASSERT_EQUAL(EXP_ARR1[i], TEST1[i]);
+
+    for (int i = 0; i < sizeof(EXP_ARR2) / sizeof(EXP_ARR2[0]); i++)
+        TEST_ASSERT_EQUAL(EXP_ARR2[i], TEST2[i]);
+
+    for (int i = 0; i < sizeof(EXP_ARR3) / sizeof(EXP_ARR3[0]); i++)
+        TEST_ASSERT_EQUAL(EXP_ARR3[i], TEST3[i]);
+}
+
 // ********************* MAIN *********************
 
 void tearDown(void) {}
@@ -662,6 +686,7 @@ int main(void)
     RUN_TEST(test_post4);
     RUN_TEST(test_not_alone);
     RUN_TEST(test_zero_front);
+    RUN_TEST(test_without_ten);
 
     return UNITY_END();
 }
