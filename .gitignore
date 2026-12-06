@@ -2,6 +2,7 @@
 out/
 logs/
 .idea/
+.cache/
 
 # Ignore CMake generated files
 CMakeCache.txt
