@@ -408,12 +408,12 @@ BOOL mod_three(const int* nums, const int size)
     for (int i = 0; i < size - 2; i++)
     {
         if ((
-                nums[i]   % 2 == 0 &&
-                nums[i+1] % 2 == 0 &&
+                nums[i]   % 2 == 0 AND
+                nums[i+1] % 2 == 0 AND
                 nums[i+2] % 2 == 0
             ) OR (
-                nums[i]   % 2 == 1 &&
-                nums[i+1] % 2 == 1 &&
+                nums[i]   % 2 == 1 AND
+                nums[i+1] % 2 == 1 AND
                 nums[i+2] % 2 == 1
             ))
         return TRUE;
@@ -452,8 +452,8 @@ BOOL two_two(const int* nums, const int size)
 
     for (int i = 0; i < size-1; i++)
     {
-        only = (nums[i] == 2 && nums[i+1] != 2) || (nums[i] != 2 && nums[i+1] == 2);
-        both = (nums[i] == 2 && nums[i+1] == 2);
+        only = (nums[i] == 2 AND nums[i+1] != 2) OR (nums[i] != 2 AND nums[i+1] == 2);
+        both = (nums[i] == 2 AND nums[i+1] == 2);
 
         if (only)
         {
@@ -468,7 +468,7 @@ BOOL two_two(const int* nums, const int size)
         }
     }
 
-    return couple || count == 0;
+    return couple OR count == 0;
 }
 
 BOOL same_ends(const int* nums, const int len, const int size)
@@ -482,7 +482,7 @@ BOOL same_ends(const int* nums, const int len, const int size)
 BOOL triple_up(const int* nums, const int size)
 {
     for (int i = 0; i < size - 2; i++)
-        if (nums[i+1] - nums[i] == 1 && nums[i+2] - nums[i+1] == 1)
+        if (nums[i+1] - nums[i] == 1 AND nums[i+2] - nums[i+1] == 1)
             return TRUE;
     return FALSE;
 }
@@ -513,7 +513,7 @@ int* shift_left(int* nums, const int size)
 int* ten_run(int* nums, const int size)
 {
     for (int i = 0; i < size-1; i++)
-        if (nums[i] % 10 == 0 && nums[i+1] % 10 != 0)
+        if (nums[i] % 10 == 0 AND nums[i+1] % 10 != 0)
             nums[i+1] = nums[i];
     return nums;
 }
@@ -562,7 +562,7 @@ int* not_alone(int* nums, int val, const int size)
 
     for (int i = 1; i < size-1; i++)
     {
-        if (nums[i] == val && nums[i-1] != val && nums[i+1] != val)
+        if (nums[i] == val AND nums[i-1] != val AND nums[i+1] != val)
         {
             nums[i] = nums[i-1] > nums[i+1] ? nums[i-1] : nums[i+1];
         }
